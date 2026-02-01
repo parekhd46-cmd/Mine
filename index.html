@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bollywood Valentine 💖</title>
+
+<style>
+body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #ffe6eb, #ffb3c6);
+    font-family: 'Trebuchet MS', sans-serif;
+    overflow: hidden;
+}
+
+.box {
+    text-align: center;
+    position: relative;
+}
+
+h1 {
+    color: #c70039;
+    font-size: 30px;
+}
+
+button {
+    padding: 14px 26px;
+    font-size: 20px;
+    margin: 15px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#yes {
+    background: #ff3366;
+    color: white;
+}
+
+#no {
+    background: #d9d9d9;
+}
+
+#message {
+    display: none;
+    margin-top: 20px;
+    color: #800020;
+}
+
+img {
+    width: 260px;
+    border-radius: 15px;
+}
+
+.heart {
+    position: fixed;
+    font-size: 22px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>
+        🎬 Deep bana raha hai ek Bollywood kahani…<br>
+        <strong>Kya iss Valentine banogi meri raani? 👑❤️</strong>
+    </h1>
+
+    <button id="yes">YES 💖</button>
+    <button id="no">NO 🙄</button>
+
+    <div id="message">
+        <h2>
+            💍 Bollywood Ending 💍<br><br>
+            Tum meri kahani ka<br>
+            <strong>sabse khoobsurat scene</strong> ho ❤️<br>
+            Har gaana, har pal<br>
+            tumhare saath hi perfect lagta hai 🎶
+        </h2>
+
+        <img src="https://media.giphy.com/media/QvBoMEcQ7DQXK/giphy.gif">
+    </div>
+</div>
+
+<!-- Bollywood-style instrumental (safe & autoplay on click) -->
+<audio id="bgm" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const msg = document.getElementById("message");
+const bgm = document.getElementById("bgm");
+
+let yesScale = 1;
+let noLocked = false;
+
+noBtn.addEventListener("click", () => {
+    if (noLocked) return;
+
+    yesScale += 0.3;
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    noBtn.innerText = "404 ❌";
+    noBtn.disabled = true;
+    noBtn.style.cursor = "not-allowed";
+    noLocked = true;
+
+    alert("404 ERROR 🚫\nOption NOT FOUND.\nSirf YES available 😌❤️");
+});
+
+yesBtn.addEventListener("click", () => {
+    msg.style.display = "block";
+    bgm.play();
+    confettiHearts();
+});
+
+function confettiHearts() {
+    for (let i = 0; i < 50; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+    }
+}
+</script>
+
+</body>
+</html>
